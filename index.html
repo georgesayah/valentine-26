@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  background: url('background.jpg') center/cover no-repeat fixed;
+  color: #2f2f2f;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(250, 247, 242, 0.75);
+  z-index: 0;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 24px;
+}
+
+.small-text {
+  font-size: 14px;
+  opacity: 0.8;
+  margin-bottom: 8px;
+}
+
+.title {
+  font-family: 'Dancing Script', cursive;
+  font-size: 38px;
+  color: #d87a8a;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  font-size: 16px;
+  margin-bottom: 28px;
+}
+
+.card {
+  background: rgba(255,255,255,0.88);
+  border-radius: 20px;
+  padding: 28px;
+  max-width: 420px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  animation: fadeUp 1.2s ease;
+}
+
+.card p {
+  font-size: 15px;
+  margin-bottom: 14px;
+  line-height: 1.6;
+}
+
+.question {
+  margin-top: 32px;
+}
+
+.question h2 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 34px;
+  color: #d87a8a;
+  margin-bottom: 20px;
+}
+
+.buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+button {
+  border-radius: 30px;
+  padding: 14px 34px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-yes {
+  background: #d87a8a;
+  color: white;
+  border: none;
+  animation: pulse 2.5s infinite;
+}
+
+.btn-yes:hover {
+  transform: scale(1.05);
+}
+
+.btn-ofcourse {
+  background: linear-gradient(135deg, #f3a6b6, #d87a8a);
+  color: white;
+  border: none;
+  box-shadow: 0 8px 18px rgba(216,122,138,0.35);
+}
+
+.btn-ofcourse:hover {
+  transform: scale(1.07);
+}
+
+.timer {
+  margin-top: 18px;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.music-btn {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  background: rgba(255,255,255,0.9);
+  border-radius: 50%;
+  padding: 10px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.footer {
+  margin-top: 40px;
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(216,122,138,0.5); }
+  70% { box-shadow: 0 0 0 16px rgba(216,122,138,0); }
+  100% { box-shadow: 0 0 0 0 rgba(216,122,138,0); }
+}
+
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 18px;
+  opacity: 0.7;
+  animation: floatUp 6s linear forwards;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-120vh) scale(1.4);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+<div class="music-btn" onclick="toggleMusic()">🎵</div>
+
+<div class="container" id="mainContent">
+  <div class="small-text">For someone very special…</div>
+  <div class="title">Hey Tarouzaa!❤️</div>
+  <div class="subtitle">With Valentine's Day just around the corner...</div>
+
+  <div class="card">
+    <p>You have a way of making everything feel warmer and more meaningful just by being you.</p>
+    <p>Every moment with you reminds me how lucky I am, and how much I love what we share.</p>
+    <p>So I wanted to ask you this in a way that feels as special as you are.</p>
+  </div>
+
+  <div class="question">
+    <h2>Will you be my Valentine?</h2>
+
+    <div class="buttons">
+      <button class="btn-yes" onclick="answerYes()">Yes ❤️</button>
+      <button class="btn-ofcourse" onclick="answerOfCourse()">Of course 💕</button>
+    </div>
+
+    <div class="timer" id="timer">Time left to answer: --</div>
+  </div>
+
+  <div class="footer">Made with love, just for you.</div>
+</div>
+
+<script>
+function toggleMusic() {
+  const music = document.getElementById('bgMusic');
+  music.paused ? music.play() : music.pause();
+}
+
+let musicStarted = false;
+
+function startMusicOnce() {
+  if (!musicStarted) {
+    const music = document.getElementById('bgMusic');
+    music.play().catch(() => {});
+    musicStarted = true;
+    music.volume = 0.4;
+  }
+}
+
+document.addEventListener('click', startMusicOnce);
+document.addEventListener('touchstart', startMusicOnce);
+const targetDate = new Date("February 14, 2026 00:00:00").getTime();
+
+setInterval(() => {
+  const now = new Date().getTime();
+  const diff = targetDate - now;
+
+  if (diff <= 0) {
+    document.getElementById("timer").innerText = "It’s Valentine’s Day ❤️";
+    return;
+  }
+
+  const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const m = Math.floor((diff / (1000 * 60)) % 60);
+
+  document.getElementById("timer").innerText =
+    `Time left to answer: ${d}d ${h}h ${m}m`;
+}, 1000);
+
+function answerYes() {
+  showResult(
+    "You just made me really happy❤️",
+    "I can’t wait to spend Valentine’s Day with you."
+  );
+}
+
+function answerOfCourse() {
+  showResult(
+    "I knew you'd choose of course :p",
+    "Of course means yes... and a little extra love too!"
+  );
+}
+
+function showResult(title, text) {
+  document.getElementById("mainContent").innerHTML = `
+    <div class="title">${title}</div>
+    <div class="card">
+      <p>${text}</p>
+      <p>Happy Valentine’s Day ❤️</p>
+    </div>
+  `;
+  createHearts(40);
+}
+
+function createHearts(count) {
+  for (let i = 0; i < count; i++) {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = '❤️';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = 4 + Math.random() * 3 + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+  }
+}
+</script>
+
+</body>
+</html>
